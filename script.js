@@ -82,8 +82,8 @@ if(loginForm){
     logoutBtn.addEventListener('click', logout);
 }
 const registerForm = document.getElementById('register-form');
-if(registerForm){
-    if(localStorage.getItem(TOKEN_KEY)){
+if (registerForm) {
+    if (localStorage.getItem(TOKEN_KEY)) {
         window.location.href = 'index.html';
     }
 
@@ -93,44 +93,46 @@ if(registerForm){
     const confirmarSenhaRegistro = document.getElementById('confirm-password');
     const perfil = document.getElementById('role');
     const submitBtn = document.getElementById('submit-btn');
-    const formRegistro = document.getElementById('register-form');
+    const formRegistro = document.getElementById('register-form'); // Mantido conforme seu código
 
-    formRegistro.addEventListener('submit', async(event) => {
+    formRegistro.addEventListener('submit', async (event) => {
         event.preventDefault();
+        
         const nome = nomeRegistro.value;
         const email = emailRegistro.value;
         const senha = senhaRegistro.value;
         const confirmarSenha = confirmarSenhaRegistro.value;
         const role = perfil.value;
 
-        if(senha !== confirmarSenha){
+        if (senha !== confirmarSenha) {
             mostrarMensagem('As senhas não coincidem', 'error');
             return;
         }
-        try{
+
+        try {
             submitBtn.disabled = true;
             submitBtn.textContent = 'Aguarde...';
 
-            const resposta = await fetch(`${API_URL}/register`, {
+            const resposta = await fetch(`${API_URL}/auth/register`, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({nome, email, senha, role})
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nome, email, senha, role })
             });
+
             const dados = await resposta.json();
 
-            if(!resposta.ok) throw new Error(dados.messagem || 'Erro no registro');
+            if (!resposta.ok) throw new Error(dados.messagem || 'Erro no registro');
+
             alert('Conta criada com sucesso! Faça login.');
-                window.location.href = 'index.html';
+            window.location.href = 'index.html';
 
         } catch (error) {
-            mostrarMensagem(error, 'error');
+            mostrarMensagem(error.message, 'error');
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Registrar';
         }
-        
-    })
-
+    });
 }
 
 initIndex();
