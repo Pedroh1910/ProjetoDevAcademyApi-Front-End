@@ -93,7 +93,7 @@ if (registerForm) {
     const confirmarSenhaRegistro = document.getElementById('confirm-password');
     const perfil = document.getElementById('role');
     const submitBtn = document.getElementById('submit-btn');
-    const formRegistro = document.getElementById('register-form'); // Mantido conforme seu código
+    const formRegistro = document.getElementById('register-form'); 
 
     formRegistro.addEventListener('submit', async (event) => {
         event.preventDefault();
