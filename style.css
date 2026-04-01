@@ -71,25 +71,31 @@ input:focus, select:focus {
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
-button {
+button, .btn-outline {
+    display: block;
     width: 100%;
     padding: 0.8rem;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
     border-radius: 6px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: filter 0.2s;
+    transition: all 0.2s;
     margin-top: 1rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
 }
 
 button:hover {
     filter: brightness(0.9);
 }
 
-button:active {
+button:active, .btn-outline:active {
     transform: scale(0.98);
 }
 
@@ -102,6 +108,13 @@ button:active {
     background-color: transparent;
     border: 2px solid var(--primary-color);
     color: var(--primary-color);
+    box-sizing: border-box;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
 }
 
 .hidden {
@@ -132,6 +145,7 @@ a:hover {
     text-align: center;
     font-size: 0.875rem;
     font-weight: 500;
+    display: none;
 }
 
 .msg-error {
@@ -144,4 +158,10 @@ a:hover {
     background-color: #d1fae5;
     color: var(--success);
     border: 1px solid #a7f3d0;
+}
+
+.api-data-box {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
 }
